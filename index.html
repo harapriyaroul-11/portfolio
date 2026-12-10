@@ -1,1138 +1,678 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Harapriya Roul | Full-Stack Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      :root {
-        --bg: #0a0b0f;
-        --bg2: #111318;
-        --bg3: #1a1c24;
-        --accent: #00e5a0;
-        --accent2: #7c6fff;
-        --text: #e4e6ef;
-        --muted: #6f7280;
-        --border: rgba(255, 255, 255, 0.07);
-        --mono: "Space Mono", monospace;
-        --sans: "Sora", sans-serif;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.7;
-        overflow-x: hidden;
-      }
-      nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 200;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1.1rem 8%;
-        background: rgba(10, 11, 15, 0.88);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--border);
-      }
-      .logo {
-        font-family: var(--mono);
-        font-size: 1rem;
-        color: var(--accent);
-        text-decoration: none;
-        letter-spacing: 1px;
-      }
-      .nav-links {
-        display: flex;
-        gap: 2rem;
-        list-style: none;
-      }
-      .nav-links a {
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.82rem;
-        letter-spacing: 0.4px;
-        transition: color 0.2s;
-      }
-      .nav-links a:hover {
-        color: var(--accent);
-      }
-      section {
-        padding: 110px 8%;
-      }
-      #hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        padding-top: 140px;
-        position: relative;
-      }
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 3rem;
-        align-items: center;
-        width: 100%;
-      }
-      .hero-tag {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        color: var(--accent);
-        letter-spacing: 2.5px;
-        margin-bottom: 0.9rem;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .hero-tag::before {
-        content: "";
-        display: inline-block;
-        width: 28px;
-        height: 1px;
-        background: var(--accent);
-      }
-      h1 {
-        font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-        font-weight: 600;
-        line-height: 1.15;
-        letter-spacing: -1px;
-        margin-bottom: 1rem;
-      }
-      h1 span {
-        color: var(--accent);
-      }
-      .hero-sub {
-        font-family: var(--mono);
-        font-size: 0.85rem;
-        color: var(--accent2);
-        margin-bottom: 1rem;
-        letter-spacing: 0.5px;
-      }
-      .hero-desc {
-        font-size: 1rem;
-        color: var(--muted);
-        max-width: 500px;
-        margin-bottom: 2.2rem;
-        font-weight: 300;
-      }
-      .btn-group {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-      }
-      .btn {
-        padding: 0.72rem 1.7rem;
-        border-radius: 6px;
-        font-size: 0.88rem;
-        font-family: var(--sans);
-        font-weight: 500;
-        cursor: pointer;
-        text-decoration: none;
-        transition: all 0.2s;
-        letter-spacing: 0.3px;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: #0a0b0f;
-        border: 2px solid var(--accent);
-      }
-      .btn-primary:hover {
-        background: transparent;
-        color: var(--accent);
-      }
-      .btn-outline {
-        background: transparent;
-        color: var(--text);
-        border: 1px solid var(--border);
-      }
-      .btn-outline:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .hero-visual {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .avatar-ring {
-        width: 280px;
-        height: 280px;
-        border-radius: 50%;
-        border: 1px solid rgba(0, 229, 160, 0.2);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-      }
-      .avatar-inner {
-        width: 220px;
-        height: 220px;
-        border-radius: 50%;
-        background: var(--bg3);
-        border: 1px solid var(--border);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-      }
-      .avatar-initials {
-        font-family: var(--mono);
-        font-size: 3.2rem;
-        color: var(--accent);
-        font-weight: 700;
-        line-height: 1;
-      }
-      .avatar-role {
-        font-size: 0.7rem;
-        color: var(--muted);
-        letter-spacing: 2px;
-        text-transform: uppercase;
-      }
-      .dot-badge {
-        position: absolute;
-        bottom: 16px;
-        right: 10px;
-        background: var(--bg3);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 5px 12px;
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        color: var(--accent);
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .dot {
-        width: 6px;
-        height: 6px;
-        background: var(--accent);
-        border-radius: 50%;
-        animation: blink 1.5s infinite;
-      }
-      @keyframes blink {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.25;
-        }
-      }
-      .hero-stats {
-        display: flex;
-        gap: 2rem;
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
-      }
-      .stat-num {
-        font-family: var(--mono);
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--accent);
-      }
-      .stat-label {
-        font-size: 0.75rem;
-        color: var(--muted);
-        margin-top: 2px;
-      }
-      .section-label {
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        color: var(--accent);
-        letter-spacing: 2.5px;
-        text-transform: uppercase;
-        margin-bottom: 0.5rem;
-      }
-      h2 {
-        font-size: clamp(1.7rem, 2.8vw, 2.3rem);
-        font-weight: 600;
-        letter-spacing: -0.5px;
-        margin-bottom: 2.2rem;
-      }
-      #about {
-        background: var(--bg2);
-      }
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        align-items: start;
-      }
-      .about-text p {
-        color: var(--muted);
-        font-size: 0.97rem;
-        margin-bottom: 1rem;
-        font-weight: 300;
-      }
-      .info-list {
-        list-style: none;
-        margin-top: 1.5rem;
-      }
-      .info-list li {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 0.88rem;
-      }
-      .info-list li span:first-child {
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        min-width: 90px;
-      }
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 0.9rem;
-        margin-top: 0.5rem;
-      }
-      .skill-chip {
-        background: var(--bg3);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 0.9rem 1rem;
-        text-align: center;
-        transition:
-          border-color 0.2s,
-          transform 0.2s;
-      }
-      .skill-chip:hover {
-        border-color: var(--accent);
-        transform: translateY(-3px);
-      }
-      .skill-icon {
-        font-size: 1.4rem;
-        margin-bottom: 5px;
-      }
-      .skill-name {
-        font-size: 0.75rem;
-        color: var(--muted);
-        font-family: var(--mono);
-      }
-      #projects {
-        background: var(--bg);
-      }
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.4rem;
-      }
-      .project-card {
-        background: var(--bg2);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1.8rem;
-        transition:
-          border-color 0.2s,
-          transform 0.2s;
-        position: relative;
-        overflow: hidden;
-        cursor: pointer;
-      }
-      .project-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, var(--accent), var(--accent2));
-        opacity: 0;
-        transition: opacity 0.2s;
-      }
-      .project-card:hover {
-        border-color: rgba(0, 229, 160, 0.3);
-        transform: translateY(-4px);
-      }
-      .project-card:hover::before {
-        opacity: 1;
-      }
-      .project-tag {
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        color: var(--accent);
-        letter-spacing: 1px;
-        margin-bottom: 0.6rem;
-      }
-      .project-card h3 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-      }
-      .project-card .proj-desc {
-        font-size: 0.86rem;
-        color: var(--muted);
-        margin-bottom: 1.2rem;
-        font-weight: 300;
-        line-height: 1.6;
-      }
-      .tech-stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-        margin-bottom: 1.2rem;
-      }
-      .tech-pill {
-        background: rgba(0, 229, 160, 0.07);
-        border: 1px solid rgba(0, 229, 160, 0.18);
-        color: var(--accent);
-        font-family: var(--mono);
-        font-size: 0.65rem;
-        padding: 3px 9px;
-        border-radius: 20px;
-      }
-      .view-btn {
-        font-size: 0.78rem;
-        color: var(--accent);
-        font-family: var(--mono);
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        transition: gap 0.2s;
-      }
-      .view-btn:hover {
-        gap: 9px;
-      }
-      #modal-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 500;
-        background: rgba(0, 0, 0, 0.75);
-        backdrop-filter: blur(6px);
-        align-items: center;
-        justify-content: center;
-        padding: 2rem;
-      }
-      #modal-overlay.active {
-        display: flex;
-      }
-      .modal {
-        background: var(--bg2);
-        border: 1px solid rgba(0, 229, 160, 0.2);
-        border-radius: 16px;
-        max-width: 680px;
-        width: 100%;
-        max-height: 85vh;
-        overflow-y: auto;
-        padding: 2.5rem;
-        position: relative;
-      }
-      .modal-close {
-        position: absolute;
-        top: 1.2rem;
-        right: 1.2rem;
-        background: none;
-        border: 1px solid var(--border);
-        color: var(--muted);
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        cursor: pointer;
-        font-size: 1rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s;
-      }
-      .modal-close:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .modal-tag {
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        color: var(--accent);
-        letter-spacing: 1.5px;
-        margin-bottom: 0.7rem;
-      }
-      .modal h3 {
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-      }
-      .modal-desc {
-        color: var(--muted);
-        font-size: 0.95rem;
-        font-weight: 300;
-        margin-bottom: 1.5rem;
-        line-height: 1.75;
-      }
-      .modal-section-title {
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        color: var(--muted);
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        margin-bottom: 0.7rem;
-        margin-top: 1.5rem;
-      }
-      .feature-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        margin-bottom: 1.5rem;
-      }
-      .feature-list li {
-        display: flex;
-        gap: 0.8rem;
-        font-size: 0.9rem;
-        color: var(--muted);
-        align-items: flex-start;
-      }
-      .feature-list li::before {
-        content: "→";
-        color: var(--accent);
-        font-family: var(--mono);
-        flex-shrink: 0;
-        margin-top: 2px;
-      }
-      .modal-tech {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 2rem;
-      }
-      .modal-links {
-        display: flex;
-        gap: 1rem;
-      }
-      .modal-link {
-        padding: 0.6rem 1.4rem;
-        border-radius: 6px;
-        font-size: 0.82rem;
-        font-family: var(--mono);
-        text-decoration: none;
-        transition: all 0.2s;
-      }
-      .modal-link-primary {
-        background: var(--accent);
-        color: #0a0b0f;
-        border: 2px solid var(--accent);
-      }
-      .modal-link-primary:hover {
-        background: transparent;
-        color: var(--accent);
-      }
-      .modal-link-outline {
-        border: 1px solid var(--border);
-        color: var(--muted);
-      }
-      .modal-link-outline:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      #experience {
-        background: var(--bg2);
-      }
-      .timeline {
-        position: relative;
-        padding-left: 28px;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 8px;
-        bottom: 0;
-        width: 1px;
-        background: var(--border);
-      }
-      .exp-item {
-        position: relative;
-        margin-bottom: 2.4rem;
-      }
-      .exp-item::before {
-        content: "";
-        position: absolute;
-        left: -32px;
-        top: 8px;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        border: 2px solid var(--bg2);
-      }
-      .exp-period {
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        color: var(--accent);
-        letter-spacing: 1px;
-        margin-bottom: 3px;
-      }
-      .exp-item h3 {
-        font-size: 1rem;
-        font-weight: 600;
-        margin-bottom: 2px;
-      }
-      .exp-company {
-        color: var(--muted);
-        font-size: 0.85rem;
-        margin-bottom: 0.6rem;
-      }
-      .exp-item p {
-        color: var(--muted);
-        font-size: 0.86rem;
-        font-weight: 300;
-      }
-      .exp-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-        margin-top: 0.7rem;
-      }
-      .exp-tag {
-        background: rgba(124, 111, 255, 0.08);
-        border: 1px solid rgba(124, 111, 255, 0.2);
-        color: var(--accent2);
-        font-family: var(--mono);
-        font-size: 0.62rem;
-        padding: 2px 8px;
-        border-radius: 12px;
-      }
-      #contact {
-        background: var(--bg);
-        text-align: center;
-      }
-      .contact-inner {
-        max-width: 580px;
-        margin: 0 auto;
-      }
-      .contact-inner p {
-        color: var(--muted);
-        font-weight: 300;
-        margin-bottom: 2rem;
-      }
-      .social-links {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
-        flex-wrap: wrap;
-        margin-top: 2rem;
-      }
-      .social-link {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        color: var(--muted);
-        text-decoration: none;
-        font-family: var(--mono);
-        font-size: 0.78rem;
-        padding: 9px 16px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        transition: all 0.2s;
-      }
-      .social-link:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      footer {
-        text-align: center;
-        padding: 2rem 8%;
-        border-top: 1px solid var(--border);
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        color: var(--muted);
-      }
-      @media (max-width: 768px) {
-        nav {
-          padding: 1rem 5%;
-        }
-        section {
-          padding: 80px 5%;
-        }
-        .hero-grid,
-        .about-grid {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-        .hero-visual {
-          display: none;
-        }
-        .hero-stats {
-          gap: 1.5rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <nav>
-      <a href="#hero" class="logo">HR.dev</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harapriya Roul portfolio</title>
+<meta name="claude:search" content="A dark developer portfolio with an indigo and violet gradient accent. It opens with a hero and focus areas, then featured projects, about, skills, experience timeline, education and a contact section. It is a personal site for a .NET full stack developer, similar to a modern developer landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: fixed glass nav; gradient hero; one full-width section per topic (projects first), cards on a dark canvas, gradient used only for emphasis. */
+  --bg: #0b0e17;
+  --surface: #131827;
+  --surface-2: #1a2034;
+  --line: #252c42;
+  --text: #e9ecf6;
+  --muted: #9aa4bd;
+  --primary: #6f86ff;
+  --secondary: #b866f2;
+  --pink: #f0549f;
+  --grad: linear-gradient(90deg, var(--primary), var(--secondary));
+  --grad-hot: linear-gradient(90deg, var(--secondary), var(--pink));
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --radius: 16px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16.5px; line-height: 1.65; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-    <section id="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-tag">FULL-STACK DEVELOPER</div>
-          <h1>Hi, I'm<br /><span>Harapriya Roul</span></h1>
-          <div class="hero-sub">JavaScript · React.js · Node.js · SQL</div>
-          <p class="hero-desc">
-            Detail-oriented Full-Stack Developer passionate about building
-            responsive, user-friendly web applications with clean code and
-            scalable architecture.
-          </p>
-          <div class="btn-group">
-            <a href="#projects" class="btn btn-primary">View My Work</a>
-            <a href="mailto:roulharapriya620@gmail.com" class="btn btn-outline"
-              >Get in Touch</a
-            >
-          </div>
-          <div class="hero-stats">
-            <div>
-              <div class="stat-num">3+</div>
-              <div class="stat-label">Internships</div>
-            </div>
-            <div>
-              <div class="stat-num">4</div>
-              <div class="stat-label">Projects Built</div>
-            </div>
-            <div>
-              <div class="stat-num">7.5</div>
-              <div class="stat-label">CGPA</div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="avatar-ring">
-            <div class="avatar-inner" style="overflow: hidden; padding: 0">
-              <img
-                src="profile.jpg"
-                alt="Harapriya Roul"
-                style="
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 50%;
-                "
-              />
-            </div>
-            <div class="dot-badge"><span class="dot"></span> Open to Work</div>
-          </div>
-        </div>
+/* nav */
+nav { position: fixed; inset: 0 0 auto 0; z-index: 20; background: rgba(11,14,23,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav-in { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; }
+.mark { width: 34px; height: 34px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; }
+.links { display: flex; gap: 2px; margin-left: auto; }
+.links a { color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 7px 12px; border-radius: 999px; }
+.links a:hover { color: var(--text); }
+.links a.active { color: #fff; background: var(--surface-2); }
+.nav-cta { margin-left: 8px; }
+.burger { display: none; margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font-size: 18px; line-height: 1; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.btn:hover { border-color: var(--primary); }
+.btn.primary { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 8px 28px rgba(111,134,255,.28); }
+.btn.hot { background: var(--grad-hot); border-color: transparent; color: #fff; box-shadow: 0 8px 28px rgba(240,84,159,.22); }
+.btn.sm { padding: 8px 18px; font-size: 14px; }
+
+/* hero */
+header { position: relative; padding: 150px 0 80px; overflow: hidden; }
+header::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(600px 360px at 12% 10%, rgba(111,134,255,.22), transparent 70%),
+  radial-gradient(520px 340px at 88% 30%, rgba(184,102,242,.18), transparent 70%); pointer-events: none; }
+header::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; opacity: .22; mask-image: linear-gradient(to bottom, #000, transparent 85%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); pointer-events: none; }
+.hero { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: center; }
+.hero-text { max-width: 780px; }
+.photo { position: relative; justify-self: center; width: 100%; max-width: 340px; aspect-ratio: 1; border-radius: 50%; padding: 5px; background: var(--grad); box-shadow: 0 24px 70px rgba(111,134,255,.3); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 5px solid var(--bg); }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+.pill b { color: var(--text); font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px rgba(111,134,255,.2); }
+h1 { font-size: clamp(42px, 8vw, 78px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800; margin: 0 0 18px; text-wrap: balance; }
+.role { font-size: clamp(20px, 3vw, 26px); font-weight: 700; margin: 0 0 18px; }
+.lead { color: var(--muted); font-size: 18.5px; max-width: 60ch; margin: 0 0 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13.5px; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 22px; }
+.socials { display: flex; flex-wrap: wrap; gap: 10px; }
+.socials a, .socials span { display: inline-flex; align-items: center; font-size: 14px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; text-decoration: none; }
+.socials a:hover { color: var(--text); border-color: var(--primary); }
+
+/* sections */
+section { padding: 88px 0; border-top: 1px solid var(--line); }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; }
+h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 0 0 12px; text-wrap: balance; max-width: 22ch; }
+.sec-lead { color: var(--muted); max-width: 60ch; margin: 0 0 44px; }
+h3 { font-size: 19px; font-weight: 700; margin: 0; }
+p { margin: 0 0 14px; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 500; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--primary); }
+
+/* filter */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filters button { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+.filters button:hover { color: var(--text); }
+.filters button[aria-pressed="true"] { color: #fff; background: var(--grad); border-color: transparent; }
+
+/* projects */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.card { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: rgba(111,134,255,.6); transform: translateY(-3px); }
+.card[hidden] { display: none; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.domain { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.where { font-size: 13px; color: var(--muted); }
+.card p { color: var(--muted); font-size: 15px; margin: 0; }
+.card ul { font-size: 15px; flex: 1; }
+.card code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+.card-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 4px; font-size: 14.5px; font-weight: 600; color: var(--primary); text-decoration: none; }
+.card-link svg { width: 18px; height: 18px; }
+.card-link:hover { text-decoration: underline; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.about p { color: var(--muted); max-width: 62ch; }
+.facts { display: grid; gap: 14px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
+.fact b { display: block; font-size: 28px; font-weight: 800; line-height: 1.2; }
+.fact span { color: var(--muted); font-size: 14.5px; }
+
+/* skills */
+.grid4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.skill h3 { font-size: 15px; margin-bottom: 14px; }
+
+/* experience */
+.timeline { display: grid; gap: 52px; }
+.job { position: relative; padding-left: 30px; border-left: 2px solid var(--line); }
+.job::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.job.current { border-left-color: var(--primary); }
+.job.current::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 0 5px rgba(111,134,255,.2); }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; }
+.date { font-size: 14px; font-weight: 600; color: var(--muted); }
+.badge { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--grad); border-radius: 999px; padding: 3px 10px; margin-left: 10px; vertical-align: 2px; }
+.org { color: var(--muted); margin-bottom: 14px; }
+.job > ul { margin-bottom: 8px; }
+.job-link { display: inline-block; margin-top: 8px; font-size: 14.5px; font-weight: 600; color: var(--primary); text-decoration: none; }
+
+/* education */
+.edu-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.edu-card .yr { font-size: 13px; font-weight: 600; color: var(--muted); }
+.edu-card .score { margin-top: auto; padding-top: 10px; font-weight: 700; }
+.edu-card p { color: var(--muted); font-size: 14.5px; margin: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.langs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; color: var(--muted); }
+
+/* contact */
+.contact-box { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.contact-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 260px at 100% 0%, rgba(184,102,242,.2), transparent 70%), radial-gradient(420px 260px at 0% 100%, rgba(111,134,255,.16), transparent 70%); pointer-events: none; }
+.contact-box > * { position: relative; }
+.contact-box h2 { margin-bottom: 14px; }
+.contact-box p { color: var(--muted); margin: 0; }
+.contact-list { display: grid; gap: 12px; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.socials svg { width: 16px; height: 16px; margin-right: 8px; flex: none; }
+.ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--primary); background: linear-gradient(135deg, rgba(111,134,255,.18), rgba(184,102,242,.18)); border: 1px solid var(--line); }
+.ic svg { width: 21px; height: 21px; }
+.ct { display: block; min-width: 0; }
+.contact-list a, .contact-list div { display: flex; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; text-decoration: none; }
+.contact-list a:hover { border-color: var(--primary); }
+.contact-list small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.contact-list span { overflow-wrap: anywhere; font-weight: 500; }
+footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.contact-icons { display: flex; flex-wrap: wrap; gap: 22px; }
+.ibtn { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+.ibtn .ic { width: 72px; height: 72px; border-radius: 50%; transition: transform .2s, border-color .2s; }
+.ibtn .ic svg { width: 30px; height: 30px; }
+.ibtn:hover { color: var(--text); }
+.ibtn:hover .ic { transform: translateY(-3px); border-color: var(--primary); }
+.loc { display: flex; align-items: center; gap: 8px; margin: 26px 0 0; font-size: 14.5px; }
+.loc svg { width: 16px; height: 16px; flex: none; }
+.paper .r-contact { align-items: center; }
+.paper .r-contact .ri { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #c9d0e2; color: #4a5bd6; }
+.paper .r-contact .ri svg { width: 15px; height: 15px; }
+.paper .r-contact .ri:hover { background: #eef0fb; }
+/* resume viewer */
+.modal { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(5,7,13,.82); backdrop-filter: blur(6px); overflow-y: auto; padding: 24px 16px 48px; }
+.modal.open { display: block; }
+.modal-bar { max-width: 860px; margin: 0 auto 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.modal-bar h2 { font-size: 18px; margin: 0 auto 0 0; letter-spacing: 0; max-width: none; }
+.modal-bar button { font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+.modal-bar button:hover { border-color: var(--primary); }
+.modal-bar .copied { font-size: 13px; color: var(--muted); }
+.paper { max-width: 860px; margin: 0 auto; background: #fff; color: #1b2230; border-radius: 10px; padding: 48px 56px; font-size: 14.5px; line-height: 1.55; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+.paper h1 { font-size: 30px; letter-spacing: -.01em; margin: 0; color: #111827; }
+.paper .r-role { font-size: 16px; font-weight: 600; color: #4a5bd6; margin: 2px 0 8px; }
+.paper .r-contact { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; color: #475066; padding-bottom: 14px; border-bottom: 2px solid #1b2230; }
+.paper .r-contact a { color: inherit; text-decoration: none; }
+.paper h2.r-h { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: #4a5bd6; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #d9deea; max-width: none; font-weight: 800; }
+.paper p { margin: 0 0 8px; max-width: none; color: #1b2230; }
+.paper ul { margin: 0 0 8px; padding-left: 18px; }
+.paper li { margin-bottom: 3px; }
+.paper li::marker { color: #4a5bd6; }
+.r-row { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; }
+.r-row b { font-size: 15px; color: #111827; }
+.r-row span { font-size: 13px; color: #475066; }
+.r-sub { font-size: 13.5px; color: #475066; margin-bottom: 4px; }
+.r-proj { margin: 8px 0 4px; font-weight: 700; color: #111827; }
+.r-proj small { font-weight: 500; color: #475066; font-size: 12.5px; }
+.paper dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+.paper dt { font-weight: 700; color: #111827; }
+.paper dd { margin: 0; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .photo { order: -1; max-width: 220px; justify-self: start; }
+  .about, .contact-box { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr; }
+  .contact-box { padding: 30px 24px; }
+  .links, .nav-cta { display: none; }
+  .burger { display: block; }
+  nav.open .links { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 20px 18px; margin: 0; }
+}
+@media (max-width: 680px) {
+  .paper { padding: 28px 20px; }
+  .paper dl { grid-template-columns: 1fr; gap: 0; }
+  .paper dd { margin-bottom: 8px; }
+  .grid2 { grid-template-columns: 1fr; }
+  header { padding-top: 120px; }
+  section { padding: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home"><span class="mark">HR</span>Harapriya Roul</a>
+    <div class="links" id="links">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn sm nav-cta" href="#resume" data-resume>Resume</a>
+    <a class="btn primary sm nav-cta" style="margin-left:0" href="#contact">Hire me</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</nav>
+
+<header id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-text">
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Keysight Technologies</span>
+        <span class="pill"><b>3 years</b> experience</span>
       </div>
-    </section>
-
-    <section id="about">
-      <div class="about-grid">
-        <div class="about-text">
-          <div class="section-label">01 / About</div>
-          <h2>A little about me</h2>
-          <p>
-            I'm a Full-Stack Developer with hands-on experience from internships
-            and academic projects. Proficient in building responsive web apps
-            using React.js, Node.js, Express.js, and SQL.
-          </p>
-          <p>
-            I enjoy designing clean frontends, writing solid backend logic,
-            integrating databases, and debugging real-world issues. Currently
-            open to full-time opportunities.
-          </p>
-          <ul class="info-list">
-            <li><span>Location</span><span>Bangalore, Karnataka</span></li>
-            <li><span>Phone</span><span>7991007839</span></li>
-            <li><span>Email</span><span>roulharapriya620@gmail.com</span></li>
-            <li>
-              <span>Degree</span
-              ><span>B.Tech EEE — Gandhi Institute For Tech</span>
-            </li>
-            <li><span>CGPA</span><span>7.5 (2025 Passout)</span></li>
-          </ul>
-        </div>
-        <div>
-          <div class="section-label" style="margin-bottom: 1.2rem">
-            Tech Stack
-          </div>
-          <div class="skills-grid">
-            <div class="skill-chip">
-              <div class="skill-icon">⚛</div>
-              <div class="skill-name">React.js</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🟩</div>
-              <div class="skill-name">Node.js</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🚂</div>
-              <div class="skill-name">Express.js</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🍃</div>
-              <div class="skill-name">MongoDB</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🗄</div>
-              <div class="skill-name">SQL</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🔷</div>
-              <div class="skill-name">JavaScript</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🎨</div>
-              <div class="skill-name">HTML/CSS</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🐙</div>
-              <div class="skill-name">Git/GitHub</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🅱</div>
-              <div class="skill-name">Bootstrap</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🌊</div>
-              <div class="skill-name">Tailwind</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">🔑</div>
-              <div class="skill-name">JWT Auth</div>
-            </div>
-            <div class="skill-chip">
-              <div class="skill-icon">📡</div>
-              <div class="skill-name">IoT/Arduino</div>
-            </div>
-          </div>
-        </div>
+      <h1>Hi, I'm <span class="grad-text">Harapriya Roul</span></h1>
+      <p class="role">.NET Full Stack Developer</p>
+      <p class="lead">I build enterprise applications with C#, .NET, Angular and React across banking, logistics and product engineering, from REST APIs and databases to the screens people use.</p>
+      <div class="chips" aria-label="Focus areas">
+        <span class="chip">C#</span><span class="chip">.NET</span><span class="chip">Angular</span><span class="chip">React</span><span class="chip">SQL</span><span class="chip">REST APIs</span>
       </div>
-    </section>
-
-    <section id="projects">
-      <div class="section-label">02 / Projects</div>
-      <h2>Things I've built</h2>
-      <div class="projects-grid">
-        <div class="project-card" onclick="openModal('event')">
-          <div class="project-tag">FULL-STACK · FEATURED</div>
-          <h3>Event Management App</h3>
-          <p class="proj-desc">
-            A full-stack web app to create, browse, manage and register for
-            events with JWT-based role authentication.
-          </p>
-          <div class="tech-stack">
-            <span class="tech-pill">React.js</span>
-            <span class="tech-pill">Node.js</span>
-            <span class="tech-pill">Express.js</span>
-            <span class="tech-pill">MongoDB</span>
-            <span class="tech-pill">JWT</span>
-          </div>
-          <button class="view-btn">View Details →</button>
-        </div>
-        <div class="project-card" onclick="openModal('ecommerce')">
-          <div class="project-tag">FRONTEND · REACT</div>
-          <h3>E-Commerce Web App</h3>
-          <p class="proj-desc">
-            A responsive e-commerce app with dynamic product listing, cart
-            management, filtering and sorting features.
-          </p>
-          <div class="tech-stack">
-            <span class="tech-pill">React.js</span>
-            <span class="tech-pill">JavaScript</span>
-            <span class="tech-pill">Bootstrap</span>
-            <span class="tech-pill">Tailwind CSS</span>
-          </div>
-          <button class="view-btn">View Details →</button>
-        </div>
-        <div class="project-card" onclick="openModal('iot')">
-          <div class="project-tag">IoT · HARDWARE</div>
-          <h3>IoT Irrigation System</h3>
-          <p class="proj-desc">
-            An automated irrigation system using soil moisture sensors to
-            optimize water usage with remote monitoring.
-          </p>
-          <div class="tech-stack">
-            <span class="tech-pill">Arduino</span>
-            <span class="tech-pill">Sensors</span>
-            <span class="tech-pill">IoT</span>
-            <span class="tech-pill">C++</span>
-          </div>
-          <button class="view-btn">View Details →</button>
-        </div>
-        <div class="project-card" onclick="openModal('finance')">
-          <div class="project-tag">BACKEND · REST API · RECENT</div>
-          <h3>Finance Dashboard Backend</h3>
-          <p class="proj-desc">
-            A secure REST API for a Finance Dashboard with JWT auth, role-based
-            access control, analytics, and SQLite database.
-          </p>
-          <div class="tech-stack">
-            <span class="tech-pill">Node.js</span>
-            <span class="tech-pill">Express.js</span>
-            <span class="tech-pill">SQLite</span>
-            <span class="tech-pill">JWT</span>
-            <span class="tech-pill">bcryptjs</span>
-            <span class="tech-pill">REST API</span>
-          </div>
-          <button class="view-btn">View Details →</button>
-        </div>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View my work</a>
+        <a class="btn hot" href="#resume" data-resume>View resume</a>
+        <a class="btn" href="#contact">Contact me</a>
       </div>
-    </section>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/harapriya-roul-533831232"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 3c0-2 1-3 3-3s2 1.5 2 3v3"/></svg>LinkedIn</a>
+        <a href="mailto:roulharapriya620@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        <a href="tel:+918147698707"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bhubaneswar, Odisha, India</span>
+      </div>
+      </div>
+      <div class="photo"><img src="profile.jpg" width="720" height="720" alt="Portrait of Harapriya Roul"></div>
+    </div>
+  </div>
+</header>
 
-    <div id="modal-overlay" onclick="closeModalOnOverlay(event)">
-      <div class="modal" id="modal-box">
-        <button class="modal-close" onclick="closeModal()">✕</button>
-        <div id="modal-content"></div>
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow grad-text">Projects</p>
+    <h2>Featured projects and applications</h2>
+    <p class="sec-lead">Four systems from my two most recent roles, plus four personal projects I built myself.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="keysight" aria-pressed="false">Keysight</button>
+      <button type="button" data-f="astran" aria-pressed="false">Astran</button>
+      <button type="button" data-f="personal" aria-pressed="false">Personal</button>
+    </div>
+    <div class="grid2">
+      <article class="card" data-co="keysight">
+        <div class="card-top"><span class="domain grad-text">Product engineering</span><span class="where">Keysight Technologies</span></div>
+        <h3>Intelli-PreBOM</h3>
+        <p>BOM validation platform: a web app to build and validate Oracle BOMs.</p>
+        <ul>
+          <li>Metadata-driven field registry and a rule engine for validation.</li>
+          <li>Audit history, optimistic concurrency, and draft history with autosave.</li>
+          <li>Recursive BOM explosion across 15 levels.</li>
+          <li>Snowflake JWT authentication and role-based access control.</li>
+          <li>Password-protected Excel export and IIS deployment.</li>
+        </ul>
+        <div class="tags"><span class="tag">Angular 22</span><span class="tag">.NET 8</span><span class="tag">Snowflake</span><span class="tag">SQL Server</span></div>
+      </article>
+      <article class="card" data-co="keysight">
+        <div class="card-top"><span class="domain grad-text">Automation</span><span class="where">Keysight Technologies</span></div>
+        <h3>PartPulse</h3>
+        <p>Automation orchestration and monitoring platform.</p>
+        <ul>
+          <li>.NET 10 Windows Service orchestrator built on Hangfire.</li>
+          <li>Post-condition verification and SQL, TCP, HTTP and path health checks.</li>
+          <li>Fail-closed handover guard and TrackId journey visibility.</li>
+          <li>Dapper data layer, Angular 22 UI and xUnit tests.</li>
+          <li>PowerShell deployment scripts.</li>
+        </ul>
+        <div class="tags"><span class="tag">.NET 10</span><span class="tag">Hangfire</span><span class="tag">Dapper</span><span class="tag">Angular 22</span><span class="tag">xUnit</span></div>
+      </article>
+      <article class="card" data-co="astran">
+        <div class="card-top"><span class="domain grad-text">Banking</span><span class="where">Astran Tech Solutions</span></div>
+        <h3>Temenos Core Banking System</h3>
+        <p>Core system for retail and corporate banking: payments, account management and digital services.</p>
+        <ul>
+          <li>Built React dashboards for banking and transaction screens.</li>
+          <li>Built ASP.NET Core APIs for accounts, payments and transactions.</li>
+          <li>Integrated AI-based fraud detection.</li>
+          <li>Implemented JWT and OAuth authentication and authorization.</li>
+          <li>Tested APIs and banking workflows.</li>
+        </ul>
+        <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">React.js</span><span class="tag">JWT</span><span class="tag">OAuth</span></div>
+      </article>
+      <article class="card" data-co="astran">
+        <div class="card-top"><span class="domain grad-text">Logistics</span><span class="where">Astran Tech Solutions</span></div>
+        <h3>HMM Shipping Management System</h3>
+        <p>Shipping and cargo management system with real-time shipment tracking.</p>
+        <ul>
+          <li>Built Angular modules for cargo operations and tracking.</li>
+          <li>Built the .NET Core Web API backend and shipment tracking APIs.</li>
+          <li>Resolved defects to improve reliability.</li>
+          <li>Gave SLA-based production support.</li>
+        </ul>
+        <div class="tags"><span class="tag">.NET Core</span><span class="tag">Angular</span><span class="tag">Web API</span></div>
+      </article>
+      <article class="card" data-co="personal">
+        <div class="card-top"><span class="domain grad-text">Backend · REST API</span><span class="where">Personal project</span></div>
+        <h3>Finance Dashboard Backend</h3>
+        <p>A production-ready REST API for a finance dashboard. Multiple user roles manage income and expense records and view analytics.</p>
+        <ul>
+          <li>JWT authentication with a signed token valid for 24 hours, checked on every protected request in <code>auth.middleware.js</code>.</li>
+          <li>Role-based access control with three roles: Viewer (read-only), Analyst (read, create and analytics) and Admin (full access, including user management).</li>
+          <li>Financial records CRUD with soft delete, dynamic filters (type, category, date range) and pagination.</li>
+          <li>Dashboard analytics: summary totals, category-wise breakdown, monthly trends for the last 24 months and weekly trends, using SQL GROUP BY and SUM.</li>
+          <li>bcryptjs password hashing, so plain passwords are never stored.</li>
+          <li>Soft delete with <code>is_deleted=1</code> flags, which keeps a full audit trail.</li>
+          <li>Input validation with express-validator, a consistent JSON response format and correct HTTP status codes.</li>
+          <li>Clean structure with separate controllers, routes and middleware.</li>
+        </ul>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">SQLite</span><span class="tag">better-sqlite3</span><span class="tag">JWT</span><span class="tag">bcryptjs</span><span class="tag">express-validator</span><span class="tag">CORS</span><span class="tag">dotenv</span></div>
+        <a class="card-link" href="https://github.com/harapriyaroul-11/finance-backend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>View code on GitHub</a>
+      </article>
+      <article class="card" data-co="personal">
+        <div class="card-top"><span class="domain grad-text">Web</span><span class="where">Personal project</span></div>
+        <h3>E-Commerce Web Application</h3>
+        <p>A fully responsive e-commerce web application.</p>
+        <ul>
+          <li>Product listing, search, filtering and cart functionality.</li>
+          <li>Reusable React functional components using hooks (useState, useEffect).</li>
+          <li>Dynamic product filtering, pagination and cart state management.</li>
+          <li>Mobile-first layouts with Bootstrap and Tailwind CSS.</li>
+          <li>Modular component architecture and lazy loading for front-end performance.</li>
+        </ul>
+        <div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span></div>
+      </article>
+      <article class="card" data-co="personal">
+        <div class="card-top"><span class="domain grad-text">IoT</span><span class="where">Personal project</span></div>
+        <h3>IoT-Based Irrigation System</h3>
+        <p>An automated smart irrigation system that monitors real-time field conditions.</p>
+        <ul>
+          <li>Arduino and soil moisture sensors to read field conditions.</li>
+          <li>C/C++ microcontroller logic that switches the water pump based on sensor thresholds.</li>
+          <li>Real-time sensor data processing with embedded programming.</li>
+          <li>Reduced manual intervention by 70%, supporting sustainable water management in agriculture.</li>
+          <li>Designed and tested the hardware and software integration, including circuit design and serial communication.</li>
+        </ul>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">C/C++</span><span class="tag">Embedded programming</span><span class="tag">Soil moisture sensors</span></div>
+      </article>
+      <article class="card" data-co="personal">
+        <div class="card-top"><span class="domain grad-text">Data analytics</span><span class="where">Personal project</span></div>
+        <h3>Healthcare Analytics &amp; Patient Insights System</h3>
+        <p>Analysis of large healthcare datasets to understand patient admissions and treatment outcomes.</p>
+        <ul>
+          <li>Used SQL and Python to find trends in admissions and treatment outcomes.</li>
+          <li>Built data pipelines to clean and preprocess raw data with Pandas and NumPy.</li>
+          <li>Built interactive Power BI dashboards for KPIs and operational decisions.</li>
+          <li>Ran statistical analysis, including A/B testing and descriptive statistics, to find areas to improve.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Pandas</span><span class="tag">NumPy</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow grad-text">About</p>
+    <h2>Building dependable enterprise software</h2>
+    <p class="sec-lead">Agile teams, clean architecture and code that is easy to maintain.</p>
+    <div class="about">
+      <div>
+        <p>I have 3 years of experience building enterprise applications in banking, logistics and product engineering, working in Agile teams.</p>
+        <p>My day-to-day stack is C# on .NET with Angular or React on the front, backed by SQL Server, Snowflake or PostgreSQL. I care about clean architecture: SOLID, dependency injection, role-based access and well-tested services.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b class="grad-text">3 years</b><span>of enterprise development</span></div>
+        <div class="fact"><b class="grad-text">3 domains</b><span>banking, logistics, product engineering</span></div>
+        <div class="fact"><b class="grad-text">8 projects</b><span>4 professional and 4 personal</span></div>
       </div>
     </div>
+  </div>
+</section>
 
-    <section id="experience">
-      <div class="section-label">03 / Experience</div>
-      <h2>Where I've worked</h2>
-      <div class="timeline">
-        <div class="exp-item">
-          <div class="exp-period">JUN 2025 — JUL 2025</div>
-          <h3>Full-Stack Developer Intern</h3>
-          <div class="exp-company">TechPlement · Internship</div>
-          <p>
-            Worked on web-based applications involving frontend and backend
-            integration. Assisted in debugging application issues and improving
-            UI functionality. Gained exposure to application flow, deployment
-            basics, and troubleshooting.
-          </p>
-          <div class="exp-tags">
-            <span class="exp-tag">Full-Stack</span>
-            <span class="exp-tag">Debugging</span>
-            <span class="exp-tag">Deployment</span>
-            <span class="exp-tag">UI Dev</span>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-period">FEB 2025 — APR 2025</div>
-          <h3>IoT Intern</h3>
-          <div class="exp-company">Robogenesis · Internship</div>
-          <p>
-            Worked on GSM-based monitoring systems using IoT concepts. Assisted
-            in system testing, sensor data validation, and issue identification.
-            Gained practical exposure to real-time data handling.
-          </p>
-          <div class="exp-tags">
-            <span class="exp-tag">IoT</span>
-            <span class="exp-tag">GSM Systems</span>
-            <span class="exp-tag">Sensor Testing</span>
-            <span class="exp-tag">Monitoring</span>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-period">SEP 2024 — DEC 2024</div>
-          <h3>Full-Stack Development Trainee</h3>
-          <div class="exp-company">WebBocket · Training Program</div>
-          <p>
-            Completed intensive training in full-stack web development. Built
-            and tested web applications with focus on functionality and
-            performance. Learned structured debugging techniques and
-            problem-solving approaches.
-          </p>
-          <div class="exp-tags">
-            <span class="exp-tag">React.js</span>
-            <span class="exp-tag">Node.js</span>
-            <span class="exp-tag">Web Dev</span>
-            <span class="exp-tag">Debugging</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="contact-inner">
-        <div class="section-label" style="display: block; text-align: center">
-          04 / Contact
-        </div>
-        <h2>Let's work together</h2>
-        <p>
-          I'm actively looking for full-time opportunities as a Full-Stack
-          Developer. If you have a role or project in mind, I'd love to connect!
-        </p>
-        <a href="mailto:roulharapriya620@gmail.com" class="btn btn-primary"
-          >roulharapriya620@gmail.com ✉</a
-        >
-        <div class="social-links">
-          <a href="tel:7991007839" class="social-link">📞 7991007839</a>
-          <a
-            href="https://github.com/roulharapriya620-crypto"
-            target="_blank"
-            class="social-link"
-            >🐙 GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/harapriya-roul-533831232"
-            target="_blank"
-            class="social-link"
-            >💼 LinkedIn</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <footer>Designed & Built by Harapriya Roul &nbsp;·&nbsp; 2025</footer>
-
-    <script>
-      const projects = {
-        event: {
-          tag: "FULL-STACK · FEATURED PROJECT",
-          title: "Event Management Web Application",
-          desc: "A complete full-stack web application that allows users to create, browse, manage, and register for events. Built with a focus on security, performance, and smooth user experience.",
-          features: [
-            "Secure user authentication and authorization using JWT with role-based access for Users and Admins",
-            "RESTful APIs for full CRUD operations — event creation, update, deletion, and retrieval",
-            "MongoDB database integration with proper schema design for users and events",
-            "Form validation, error handling, and smooth navigation for enhanced UX",
-            "Bug testing and fixes to ensure reliable and consistent performance",
-          ],
-          tech: [
-            "React.js",
-            "Node.js",
-            "Express.js",
-            "MongoDB",
-            "JavaScript",
-            "JWT",
-            "REST API",
-          ],
-          github: "https://github.com/roulharapriya620-crypto",
-          live: "#",
-        },
-        ecommerce: {
-          tag: "FRONTEND · REACT PROJECT",
-          title: "E-Commerce Web Application",
-          desc: "A fully responsive e-commerce web application featuring dynamic product listing, cart management, and a clean checkout flow. Built with reusable React components and modern CSS frameworks.",
-          features: [
-            "Dynamic product listing with filtering and sorting using React.js and JavaScript",
-            "Cart management with add/remove items and real-time quantity updates",
-            "Reusable UI components for scalable and maintainable codebase",
-            "Responsive design using CSS, Bootstrap, and Tailwind CSS across all screen sizes",
-            "Frontend state management and user interaction handling via React hooks",
-          ],
-          tech: [
-            "React.js",
-            "JavaScript",
-            "HTML",
-            "CSS",
-            "Bootstrap",
-            "Tailwind CSS",
-          ],
-          github: "https://github.com/roulharapriya620-crypto",
-          live: "#",
-        },
-        iot: {
-          tag: "IoT · HARDWARE PROJECT",
-          title: "IoT-Based Irrigation System",
-          desc: "An automated smart irrigation system that uses soil moisture sensors to optimize water usage. Integrated hardware with microcontrollers for real-time data collection and remote monitoring.",
-          features: [
-            "Automated water pump control based on real-time soil moisture sensor data",
-            "Hardware–software integration using Arduino and microcontrollers",
-            "Remote monitoring of irrigation status for improved efficiency",
-            "Reduced manual intervention through intelligent threshold-based logic",
-            "Hands-on experience in system integration, data monitoring, and hardware troubleshooting",
-          ],
-          tech: [
-            "Arduino",
-            "Soil Moisture Sensors",
-            "IoT",
-            "C++",
-            "Microcontrollers",
-          ],
-          github: "https://github.com/roulharapriya620-crypto",
-          live: "#",
-        },
-        finance: {
-          tag: "BACKEND · REST API · RECENT PROJECT",
-          title: "Finance Dashboard Backend",
-          desc: "A production-ready Backend REST API for a Finance Dashboard system. Supports multiple user roles to manage financial records (income & expenses) and view analytics — secured with JWT authentication and Role-Based Access Control (RBAC).",
-          features: [
-            "JWT Authentication — server issues a signed token valid for 24hrs, verified on every protected request via auth.middleware.js",
-            "Role-Based Access Control (RBAC) — 3 roles: Viewer (read-only), Analyst (read + create + analytics), Admin (full access including user management)",
-            "Financial Records CRUD — create, read, update, soft-delete income and expense entries with dynamic filters (type, category, date range) and pagination",
-            "Dashboard Analytics — summary totals, category-wise breakdown, monthly trends (last 24 months), weekly trends using SQL GROUP BY and SUM",
-            "bcryptjs password hashing — plain passwords never stored; irreversible hash saved in DB even if data is leaked",
-            "Soft Delete — is_deleted=1 flags used instead of hard delete; full audit trail maintained",
-            "Input validation with express-validator, consistent JSON response format, and correct HTTP status codes (200, 201, 400, 401, 403, 404, 409, 500)",
-            "Clean folder structure — controllers/, routes/, middleware/ all separated with single responsibility per file",
-          ],
-          tech: [
-            "Node.js",
-            "Express.js",
-            "SQLite",
-            "better-sqlite3",
-            "JWT",
-            "bcryptjs",
-            "express-validator",
-            "CORS",
-            "dotenv",
-            "REST API",
-          ],
-          github: "https://github.com/roulharapriya620-crypto",
-          live: "#",
-        },
-      };
-
-      function openModal(key) {
-        const p = projects[key];
-        const featuresHTML = p.features.map((f) => `<li>${f}</li>`).join("");
-        const techHTML = p.tech
-          .map((t) => `<span class="tech-pill">${t}</span>`)
-          .join("");
-        document.getElementById("modal-content").innerHTML = `
-    <div class="modal-tag">${p.tag}</div>
-    <h3>${p.title}</h3>
-    <p class="modal-desc">${p.desc}</p>
-    <div class="modal-section-title">Key Features</div>
-    <ul class="feature-list">${featuresHTML}</ul>
-    <div class="modal-section-title">Technologies Used</div>
-    <div class="modal-tech">${techHTML}</div>
-    <div class="modal-links">
-      <a href="${p.github}" target="_blank" class="modal-link modal-link-primary">🐙 GitHub Repo</a>
-      <a href="${p.live}" target="_blank" class="modal-link modal-link-outline">🔗 Live Demo</a>
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow grad-text">Skills</p>
+    <h2>Skills and technologies</h2>
+    <p class="sec-lead">The tools I use to design, build, test and ship applications.</p>
+    <div class="grid4">
+      <div class="skill"><h3>Languages</h3><div class="tags"><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
+      <div class="skill"><h3>Backend</h3><div class="tags"><span class="tag">.NET 8/10</span><span class="tag">ASP.NET Core</span><span class="tag">ASP.NET MVC</span><span class="tag">Web API</span><span class="tag">REST</span><span class="tag">Node.js</span><span class="tag">Express.js</span></div></div>
+      <div class="skill"><h3>Frontend</h3><div class="tags"><span class="tag">Angular</span><span class="tag">React.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span></div></div>
+      <div class="skill"><h3>Databases</h3><div class="tags"><span class="tag">SQL Server</span><span class="tag">Snowflake</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span></div></div>
+      <div class="skill"><h3>ORM and data access</h3><div class="tags"><span class="tag">EF Core</span><span class="tag">Dapper</span><span class="tag">ADO.NET</span><span class="tag">LINQ</span></div></div>
+      <div class="skill"><h3>Cloud and DevOps</h3><div class="tags"><span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Azure DevOps</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">IIS</span><span class="tag">Windows Services</span></div></div>
+      <div class="skill"><h3>Concepts</h3><div class="tags"><span class="tag">Microservices</span><span class="tag">SOLID</span><span class="tag">Design patterns</span><span class="tag">Dependency injection</span><span class="tag">RBAC</span><span class="tag">Authentication</span></div></div>
+      <div class="skill"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Postman</span><span class="tag">Swagger</span><span class="tag">JIRA</span><span class="tag">Visual Studio</span><span class="tag">VS Code</span><span class="tag">xUnit</span><span class="tag">Vitest</span></div></div>
+      <div class="skill"><h3>Data and embedded</h3><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Arduino</span><span class="tag">C/C++</span></div></div>
     </div>
-  `;
-        document.getElementById("modal-overlay").classList.add("active");
-        document.body.style.overflow = "hidden";
-      }
+  </div>
+</section>
 
-      function closeModal() {
-        document.getElementById("modal-overlay").classList.remove("active");
-        document.body.style.overflow = "";
-      }
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow grad-text">Experience</p>
+    <h2>Where I have worked</h2>
+    <p class="sec-lead">Newest first.</p>
+    <div class="timeline">
+      <div class="job current">
+        <div class="job-head">
+          <h3>Full Stack Developer<span class="badge">Current</span></h3>
+          <span class="date">Oct 2026 – Present</span>
+        </div>
+        <div class="org">Keysight Technologies</div>
+        <ul>
+          <li>Build engineering platforms and automation solutions with Angular, .NET, SQL Server and Snowflake.</li>
+          <li>Delivered Intelli-PreBOM, a BOM validation platform, and PartPulse, an automation orchestration and monitoring platform.</li>
+        </ul>
+        <a class="job-link" href="#projects">See these projects</a>
+      </div>
+      <div class="job">
+        <div class="job-head">
+          <h3>Software Engineer, .NET full stack</h3>
+          <span class="date">Dec 2023 – Sep 2026</span>
+        </div>
+        <div class="org">Astran Tech Solutions Pvt Ltd</div>
+        <ul>
+          <li>Built backend services and REST APIs with C# and .NET Core.</li>
+          <li>Built frontend components with Angular, React and TypeScript.</li>
+          <li>Optimized SQL queries and worked with CI/CD pipelines.</li>
+          <li>Provided production support and resolved incidents.</li>
+        </ul>
+        <a class="job-link" href="#projects">See these projects</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-      function closeModalOnOverlay(e) {
-        if (e.target === document.getElementById("modal-overlay")) closeModal();
-      }
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow grad-text">Education</p>
+    <h2>Education and qualifications</h2>
+    <p class="sec-lead">My academic background.</p>
+    <div class="grid3">
+      <div class="edu-card"><span class="yr">2025</span><h3>B.Tech, Electrical and Electronics Engineering</h3><p>Gandhi Institute for Technology, Bhubaneswar</p><span class="score grad-text">CGPA 7.5</span></div>
+      <div class="edu-card"><span class="yr">Intermediate (12th)</span><h3>Pradeep Higher Secondary School of Science &amp; Technology</h3><p>Higher secondary</p><span class="score grad-text">78%</span></div>
+      <div class="edu-card"><span class="yr">Matriculation (10th)</span><h3>Bhagaban Chandra High School</h3><p>Balasore</p><span class="score grad-text">71%</span></div>
+    </div>
+    <div class="langs">Languages: <span class="tag">English</span><span class="tag">Hindi</span><span class="tag">Odia</span></div>
+  </div>
+</section>
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeModal();
-      });
-    </script>
-  </body>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <p class="eyebrow grad-text">Contact</p>
+        <h2>Let's connect and build something.</h2>
+        <p>Tap an icon to email me, open my LinkedIn profile or call me about a role or a project.</p>
+      </div>
+      <div>
+      <div class="contact-icons">
+        <a class="ibtn" href="mailto:roulharapriya620@gmail.com" aria-label="Send an email" title="Email"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span>Email</span></a>
+        <a class="ibtn" href="https://www.linkedin.com/in/harapriya-roul-533831232" aria-label="Open LinkedIn profile" title="LinkedIn"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 3c0-2 1-3 3-3s2 1.5 2 3v3"/></svg></i><span>LinkedIn</span></a>
+        <a class="ibtn" href="tel:+918147698707" aria-label="Call" title="Call"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span>Call</span></a>
+      </div>
+      <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bhubaneswar, Odisha, India</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Harapriya Roul</span><span>.NET Full Stack Developer</span></div>
+</footer>
+
+<div class="modal" id="resume" role="dialog" aria-modal="true" aria-labelledby="resume-title" aria-hidden="true">
+  <div class="modal-bar">
+    <h2 id="resume-title">Resume</h2>
+    <span class="copied" id="copied" role="status"></span>
+    <button type="button" id="copy-resume">Copy as text</button>
+    <button type="button" id="close-resume">Close</button>
+  </div>
+  <article class="paper" id="paper">
+    <h1>Harapriya Roul</h1>
+    <div class="r-role">.NET Full Stack Developer</div>
+    <div class="r-contact">
+      <span>Bhubaneswar, Odisha, India</span>
+      <a class="ri" href="mailto:roulharapriya620@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a class="ri" href="https://www.linkedin.com/in/harapriya-roul-533831232" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 3c0-2 1-3 3-3s2 1.5 2 3v3"/></svg></a>
+      <a class="ri" href="tel:+918147698707" aria-label="Call" title="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+    </div>
+
+    <h2 class="r-h">Professional summary</h2>
+    <p>3 years of experience building enterprise applications in banking, logistics and product engineering. Worked in Agile teams.</p>
+
+    <h2 class="r-h">Technical skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>C#, JavaScript, TypeScript</dd>
+      <dt>Backend</dt><dd>.NET 8/10, ASP.NET Core, ASP.NET MVC, Web API, REST</dd>
+      <dt>Frontend</dt><dd>Angular, React.js, HTML5, CSS3, Bootstrap, Tailwind CSS</dd>
+      <dt>Cloud and DevOps</dt><dd>Azure, AWS, Azure DevOps, Jenkins, CI/CD, Docker, Kubernetes, IIS, Windows Services</dd>
+      <dt>Databases</dt><dd>SQL Server, Snowflake, PostgreSQL</dd>
+      <dt>ORM</dt><dd>EF Core, Dapper, ADO.NET, LINQ</dd>
+      <dt>Concepts</dt><dd>Microservices, SOLID, design patterns, dependency injection, RBAC, authentication</dd>
+      <dt>Tools</dt><dd>Git, GitHub, Postman, Swagger, JIRA, Visual Studio, VS Code, xUnit, Vitest</dd>
+    </dl>
+
+    <h2 class="r-h">Experience</h2>
+    <div class="r-row"><b>Full Stack Developer, Keysight Technologies</b><span>Oct 2026 – Present</span></div>
+    <ul>
+      <li>Build engineering platforms and automation solutions with Angular, .NET, SQL Server and Snowflake.</li>
+    </ul>
+    <div class="r-proj">Intelli-PreBOM <small>BOM validation platform · Angular 22, .NET 8, Snowflake, SQL Server</small></div>
+    <ul>
+      <li>Web app to build and validate Oracle BOMs.</li>
+      <li>Metadata-driven field registry, rule engine, audit history, optimistic concurrency and draft history with autosave.</li>
+      <li>Recursive BOM explosion across 15 levels, Snowflake JWT authentication and role-based access control.</li>
+      <li>Password-protected Excel export and IIS deployment.</li>
+    </ul>
+    <div class="r-proj">PartPulse <small>Automation orchestration and monitoring · .NET 10, Hangfire, Dapper, Angular 22</small></div>
+    <ul>
+      <li>.NET 10 Windows Service orchestrator built on Hangfire.</li>
+      <li>Post-condition verification, SQL, TCP, HTTP and path health checks, fail-closed handover guard and TrackId journey visibility.</li>
+      <li>Dapper data layer, Angular 22 UI, xUnit tests and PowerShell deployment scripts.</li>
+    </ul>
+
+    <div class="r-row" style="margin-top:14px"><b>Software Engineer (.NET Full Stack), Astran Tech Solutions Pvt Ltd</b><span>Dec 2023 – Sep 2026</span></div>
+    <ul>
+      <li>Built backend services and REST APIs with C# and .NET Core, and frontend components with Angular, React and TypeScript.</li>
+      <li>Optimized SQL queries, worked with CI/CD pipelines, and provided production support.</li>
+    </ul>
+    <div class="r-proj">Temenos Core Banking System <small>ASP.NET Core, React.js, JWT, OAuth</small></div>
+    <ul>
+      <li>Built React dashboards and ASP.NET Core APIs for accounts, payments and transactions.</li>
+      <li>Integrated AI-based fraud detection, implemented JWT and OAuth authentication, and tested APIs and banking workflows.</li>
+    </ul>
+    <div class="r-proj">HMM Shipping Management System <small>.NET Core, Angular, Web API</small></div>
+    <ul>
+      <li>Built Angular modules for cargo operations and tracking, and the .NET Core Web API and shipment tracking APIs.</li>
+      <li>Resolved defects and gave SLA-based production support.</li>
+    </ul>
+
+    <h2 class="r-h">Personal projects</h2>
+    <div class="r-proj" style="margin-top:0">Finance Dashboard Backend <small>Node.js, Express.js, SQLite, JWT, bcryptjs</small></div>
+    <ul>
+      <li>REST API with JWT authentication and role-based access (Viewer, Analyst, Admin), financial records CRUD with soft delete, filters and pagination, and dashboard analytics.</li>
+    </ul>
+    <div class="r-proj">E-Commerce Web Application <small>React.js, JavaScript, HTML, CSS, Bootstrap, Tailwind CSS</small></div>
+    <ul>
+      <li>Responsive store with product listing, search, filtering, pagination and cart state management, built from reusable React components with hooks.</li>
+    </ul>
+    <div class="r-proj">IoT-Based Irrigation System <small>Arduino, C/C++, soil moisture sensors</small></div>
+    <ul>
+      <li>Automated water pump control from sensor thresholds, reducing manual intervention by 70%.</li>
+    </ul>
+    <div class="r-proj">Healthcare Analytics &amp; Patient Insights System <small>Python, SQL, Power BI, Excel</small></div>
+    <ul>
+      <li>Analyzed healthcare datasets, built Pandas and NumPy data pipelines and Power BI KPI dashboards, and ran A/B testing and descriptive statistics.</li>
+    </ul>
+
+    <h2 class="r-h">Education</h2>
+    <div class="r-row"><b>B.Tech, Electrical and Electronics Engineering</b><span>2025 · CGPA 7.5</span></div>
+    <div class="r-sub">Gandhi Institute for Technology, Bhubaneswar</div>
+    <div class="r-row"><b>Intermediate (12th)</b><span>78%</span></div>
+    <div class="r-sub">Pradeep Higher Secondary School of Science &amp; Technology</div>
+    <div class="r-row"><b>Matriculation (10th)</b><span>71%</span></div>
+    <div class="r-sub">Bhagaban Chandra High School, Balasore</div>
+
+    <h2 class="r-h">Languages</h2>
+    <p>English, Hindi, Odia</p>
+  </article>
+</div>
+
+<script>
+(function () {
+  var modal = document.getElementById('resume');
+  var lastFocus = null;
+  function openResume() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+    document.getElementById('close-resume').focus();
+  }
+  function closeResume() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    try { if (location.hash === '#resume') history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-resume]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('nav').classList.remove('open'); openResume(); });
+  });
+  document.getElementById('close-resume').addEventListener('click', closeResume);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeResume(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeResume(); });
+  window.addEventListener('hashchange', function () { if (location.hash === '#resume') openResume(); });
+  if (location.hash === '#resume') openResume();
+  document.getElementById('copy-resume').addEventListener('click', function () {
+    var note = document.getElementById('copied');
+    var text = document.getElementById('paper').innerText;
+    var p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
+    p.then(function () { note.textContent = 'Copied'; }, function () { note.textContent = 'Copy not available here'; });
+    setTimeout(function () { note.textContent = ''; }, 2500);
+  });
+})();
+(function () {
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  var links = document.querySelectorAll('#links a:not([data-resume])');
+  links.forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
+
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var ids = Object.keys(map);
+  function spy() {
+    var current = null, y = window.scrollY + 140;
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.offsetTop <= y) current = id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = ids[ids.length - 1];
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (current) map[current].classList.add('active');
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+
+  var btns = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('.card[data-co]');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-co') !== f; });
+    });
+  });
+})();
+</script>
+</body>
 </html>
